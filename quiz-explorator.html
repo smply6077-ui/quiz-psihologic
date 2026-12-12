@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ce tip de explorator ești?</title>
+<meta name="claude:search" content="Quiz de personalitate în limba română cu 10 întrebări și 4 rezultate: Ancora stabilă, Testatorul precaut, Vânătorul de senzații și Exploratorul selectiv. Afișează automat rezultatul după răspunsuri. Seamănă cu un test de personalitate despre deschiderea la nou.">
+<style>
+:root{--bg:#f3f6f4;--surface:#ffffff;--text:#16241f;--muted:#5a6b64;--line:#cfdad4;--accent:#0f6b5c;--accent-text:#ffffff;--sel:#dff0ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a17;--surface:#17251f;--text:#e8f1ed;--muted:#9bb0a7;--line:#2c4038;--accent:#4fd1b5;--accent-text:#06231c;--sel:#1f3a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a17;--surface:#17251f;--text:#e8f1ed;--muted:#9bb0a7;--line:#2c4038;--accent:#4fd1b5;--accent-text:#06231c;--sel:#1f3a31;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.count{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+h2{font-size:1.3rem;line-height:1.3;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.on{background:var(--sel);border-color:var(--accent)}
+.row{display:flex;gap:10px;margin-top:14px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--accent);color:var(--accent-text)}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.res{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:22px}
+.res h2{font-size:1.6rem;margin-bottom:4px}
+.en{color:var(--muted);margin:0 0 14px}
+.scores{margin-top:20px;font-size:.92rem;color:var(--muted)}
+.scores div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Ce tip de explorator ești?</h1>
+<p class="sub">10 întrebări despre cum te raportezi la nou. Alege răspunsul care ți se potrivește cel mai bine.</p>
+<div id="quiz">
+  <div class="bar"><i id="fill"></i></div>
+  <div class="count" id="count"></div>
+  <h2 id="q"></h2>
+  <div id="opts"></div>
+  <div class="row">
+    <button class="btn ghost" id="back">Înapoi</button>
+    <button class="btn" id="next" disabled>Următoarea</button>
+  </div>
+</div>
+<div id="result" hidden>
+  <div class="res">
+    <h2 id="rt"></h2>
+    <p class="en" id="ren"></p>
+    <p id="rd"></p>
+    <p><b>Punctul forte:</b> <span id="rs"></span></p>
+    <p><b>Zona de creștere:</b> <span id="rg"></span></p>
+    <div class="scores" id="scores"></div>
+  </div>
+  <div class="row"><button class="btn" id="again">Reia quiz-ul</button></div>
+</div>
+</main>
+<script>
+var R=[
+{t:"Ancora stabilă",en:"The Steady Anchor",d:"Prețuiești stabilitatea, rutina și lucrurile care și-au dovedit valoarea. Schimbarea te neliniștește, așa că preferi mediile previzibile, în care așteptările sunt clare. Ești loial obiceiurilor, locurilor preferate și cercului apropiat și preferi să stăpânești un singur lucru în profunzime, în loc să te împrăștii.",s:"fiabilitatea. Oamenii știu că pot conta pe tine.",g:"încearcă din când în când ceva nou, pentru că te-ar putea surprinde plăcut."},
+{t:"Testatorul precaut",en:"The Cautious Tester",d:"Ești deschis la nou, dar în termenii tăi. Îți place să încerci mai întâi o bucată mică, fie o lecție, un fel de mâncare sau o idee, înainte să te implici complet. Schimbarea treptată ți se potrivește și preferi planurile cu plasă de siguranță.",s:"echilibrul. Rar regreți deciziile pe care le iei.",g:"să ai încredere în tine și să faci un salt mai mare atunci când ocazia merită."},
+{t:"Vânătorul de senzații",en:"The Thrill Chaser",d:"Te încarcă tot ce e nou, spontan și palpitant. Sari primul și te gândești după, îți place să cunoști oameni noi și vezi schimbarea ca pe o șansă, nu ca pe o amenințare. Zona ta de confort aproape că nu există, pentru că îi depășești mereu limitele.",s:"curajul și entuziasmul.",g:"răbdarea și perseverența: să duci lucrurile până la capăt și să cântărești riscurile înainte de a te arunca."},
+{t:"Exploratorul selectiv",en:"The Selective Explorer",d:"Ești curios, dar explorezi cu focus. Încerci cu plăcere lucruri noi când se leagă de ceva ce iubești deja, de exemplu un fel nou de mâncare din bucătăria ta preferată sau o activitate nouă în hobby-ul tău favorit. Preferi profunzimea în loc de varietate și devii un adevărat expert în nișa ta.",s:"explorarea cu sens și bine informată.",g:"să ieși ocazional din sfera intereselor tale, pentru că pasiuni neașteptate pot începe acolo."}
+];
+/* fiecare răspuns A,B,C,D → index rezultat: 0 Ancora, 1 Testatorul, 2 Vânătorul, 3 Exploratorul */
+var Q=[
+["Când te confrunți cu ceva nou, de obicei...",["Preferi să rămâi la ce știi că funcționează","Încerci o mică parte înainte de a te implica complet","Te arunci direct, noul e palpitant","Explorezi, dacă e într-un domeniu pe care îl iubești deja"],[0,1,2,3]],
+["Vacanța ta ideală este...",["Un loc nou, dar cu un itinerariu planificat","O călătorie spontană într-un loc în care n-ai mai fost","O aventură nouă, dar doar în activități care îți plac deja","Un loc familiar în care te întorci în fiecare an"],[1,2,3,0]],
+["La locul de muncă te simți în largul tău când...",["Ai libertate deplină să experimentezi","Poți aprofunda domeniul în care te-ai specializat","Rutina și așteptările sunt clare","Poți testa idei noi în pași mici și siguri"],[2,3,0,1]],
+["Un hobby nou îți atrage atenția, tu...",["Îl alegi doar dacă se leagă de ceva ce faci deja","Probabil rămâi la hobby-urile pe care le ai","Încerci o singură lecție sau ședință înainte să te angajezi","Cumperi tot echipamentul și te implici imediat"],[3,0,1,2]],
+["Schimbarea acasă sau la muncă te face să te simți...",["Neliniștit, preferi ca lucrurile să rămână la fel","Bine, mai ales dacă e într-un domeniu familiar","În regulă, atâta timp cât e introdusă treptat","Energizat, bine ai venit, schimbare!"],[0,3,1,2]],
+["Prietenii tăi ți-ar descrie zona de confort ca fiind...",["În extindere lentă și atentă, în timp","Mai degrabă adâncă decât largă, ești expert în nișa ta","Practic inexistentă, îți depășești des limitele","Largă, dar bine definită, îți cunoști lumea"],[1,3,2,0]],
+["Când încerci mâncare nouă...",["Alegi cel mai neobișnuit lucru din meniu","Comanzi preferatul tău obișnuit","Încerci preparate noi doar în cadrul unei bucătării pe care o iubești deja","Încerci un produs nou alături de ceva familiar"],[2,0,3,1]],
+["Cunoașterea unor oameni noi ți se pare...",["Plăcută, mai ales când aveți un interes comun","În regulă în grupuri mici sau pe rând","Mai confortabilă în cercul tău existent","Palpitantă, cu cât mai multe fețe noi, cu atât mai bine"],[3,1,0,2]],
+["Ai prefera să...",["Stăpânești un singur lucru în profunzime, decât să încerci multe","Te aprofundezi în câteva pasiuni alese","Cauți mereu următoarea provocare nouă","Adaugi treptat experiențe noi peste o bază solidă"],[0,3,2,1]],
+["Un weekend liber, fără niciun plan, te face să...",["Te gândești să încerci un singur lucru mic și nou","Revii la rutina ta obișnuită și liniștitoare","Te aprofundezi într-un hobby pe care îl iubești deja","Cauți cea mai palpitantă opțiune spontană"],[1,0,3,2]]
+];
+var i=0,ans=[];
+var $=function(id){return document.getElementById(id)};
+function show(){
+  var q=Q[i];
+  $("count").textContent="Întrebarea "+(i+1)+" din "+Q.length;
+  $("fill").style.width=(i/Q.length*100)+"%";
+  $("q").textContent=q[0];
+  var o=$("opts");o.textContent="";
+  q[1].forEach(function(t,k){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt"+(ans[i]===k?" on":"");
+    b.textContent=String.fromCharCode(65+k)+". "+t;
+    b.onclick=function(){ans[i]=k;show()};
+    o.appendChild(b);
+  });
+  $("back").disabled=i===0;
+  $("next").disabled=ans[i]===undefined;
+  $("next").textContent=i===Q.length-1?"Vezi rezultatul":"Următoarea";
+}
+function finish(){
+  var sc=[0,0,0,0];
+  ans.forEach(function(a,n){sc[Q[n][2][a]]++});
+  var max=Math.max.apply(null,sc);
+  var tied=[];sc.forEach(function(v,k){if(v===max)tied.push(k)});
+  var w=tied[0];
+  var last=Q[9][2][ans[9]];
+  if(tied.indexOf(last)>-1)w=last;
+  var r=R[w];
+  $("rt").textContent=r.t;$("ren").textContent=r.en;$("rd").textContent=r.d;
+  $("rs").textContent=r.s;$("rg").textContent=r.g;
+  var s=$("scores");s.textContent="";
+  R.forEach(function(x,k){
+    var d=document.createElement("div");
+    var a=document.createElement("span");a.textContent=x.t;
+    var b=document.createElement("span");b.textContent=sc[k]+" / 10";
+    d.appendChild(a);d.appendChild(b);s.appendChild(d);
+  });
+  $("quiz").hidden=true;$("result").hidden=false;
+  window.scrollTo(0,0);
+}
+$("next").onclick=function(){if(i<Q.length-1){i++;show()}else finish()};
+$("back").onclick=function(){if(i>0){i--;show()}};
+$("again").onclick=function(){i=0;ans=[];$("result").hidden=true;$("quiz").hidden=false;show()};
+show();
+</script>
+</body>
+</html>
