@@ -3,72 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ce tip de explorator ești?</title>
-<meta name="claude:search" content="Quiz de personalitate în limba română cu 10 întrebări și 4 rezultate: Ancora stabilă, Testatorul precaut, Vânătorul de senzații și Exploratorul selectiv. Afișează automat rezultatul după răspunsuri. Seamănă cu un test de personalitate despre deschiderea la nou.">
+<title>Care este tipul tău de zonă de confort?</title>
 <style>
-:root{--bg:#f3f6f4;--surface:#ffffff;--text:#16241f;--muted:#5a6b64;--line:#cfdad4;--accent:#0f6b5c;--accent-text:#ffffff;--sel:#dff0ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a17;--surface:#17251f;--text:#e8f1ed;--muted:#9bb0a7;--line:#2c4038;--accent:#4fd1b5;--accent-text:#06231c;--sel:#1f3a31;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1a17;--surface:#17251f;--text:#e8f1ed;--muted:#9bb0a7;--line:#2c4038;--accent:#4fd1b5;--accent-text:#06231c;--sel:#1f3a31;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--ink:#2f4542;--soft:#5f7773;--line:rgba(47,69,66,.14);box-sizing:border-box}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
-main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
-h1{font-size:1.8rem;line-height:1.2;margin:0 0 8px}
-.sub{color:var(--muted);margin:0 0 24px}
-.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.count{color:var(--muted);font-size:.9rem;margin-bottom:18px}
-h2{font-size:1.3rem;line-height:1.3;margin:0 0 16px}
-.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;cursor:pointer}
-.opt:hover{border-color:var(--accent)}
-.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.opt.on{background:var(--sel);border-color:var(--accent)}
-.row{display:flex;gap:10px;margin-top:14px}
-.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--accent);color:var(--accent-text)}
-.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.res{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:22px}
-.res h2{font-size:1.6rem;margin-bottom:4px}
-.en{color:var(--muted);margin:0 0 14px}
-.scores{margin-top:20px;font-size:.92rem;color:var(--muted)}
-.scores div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0}
-[hidden]{display:none!important}
+html,body{min-height:100%;margin:0}
+body{background:linear-gradient(160deg,#e6f1ee 0%,#e4ecf6 55%,#ece6f4 100%);background-attachment:fixed;color:var(--ink);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:0;animation:drift 28s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#bfe0d3;top:-80px;left:-90px}
+.b2{width:300px;height:300px;background:#cfc3ec;bottom:-70px;right:-60px;animation-delay:-9s}
+.b3{width:240px;height:240px;background:#f6d7c6;top:45%;left:55%;animation-delay:-17s;opacity:.4}
+@keyframes drift{to{transform:translate(50px,-40px) scale(1.15)}}
+main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:26px 20px 40px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.scr{display:none;flex-direction:column;align-items:center;text-align:center}
+.scr.on{display:flex;animation:in .9s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+svg.rg{width:min(220px,55vw);height:auto;display:block}
+svg.rg circle{fill:none;stroke-width:5;stroke:rgba(47,69,66,.14);transition:stroke .8s}
+svg.rg circle.nw{animation:grow 1.2s ease-out;transform-origin:center;transform-box:fill-box}
+@keyframes grow{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+svg.rg.idle circle{animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.35}}
+svg.sm{width:110px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.2px}
+h1{font-size:clamp(1.9rem,6.5vw,2.7rem);line-height:1.2;margin:22px 0 12px}
+.lead{max-width:430px;margin:0 0 30px;color:var(--soft);font-size:1.05rem}
+.btn{font:inherit;font-size:1.05rem;color:#fff;background:#5f9c8a;border:0;border-radius:30px;padding:14px 38px;cursor:pointer;box-shadow:0 8px 22px rgba(95,156,138,.35);transition:transform .3s,box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:#528e7c;box-shadow:0 12px 26px rgba(95,156,138,.4)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #5f9c8a;outline-offset:3px}
+.cnt{color:var(--soft);font-size:.95rem;margin:6px 0 20px;letter-spacing:.4px}
+#qwrap{width:100%;transition:opacity .45s ease,transform .45s ease}
+#qwrap.out{opacity:0;transform:translateY(-8px)}
+#qwrap.inn{animation:in .8s ease-out}
+.q{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.45rem,5vw,1.95rem);line-height:1.3;margin:0 0 26px}
+.opts{display:flex;flex-direction:column;gap:12px;width:100%}
+.opt{font:inherit;color:var(--ink);text-align:left;background:rgba(255,255,255,.68);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.9);border-radius:18px;padding:16px 20px;cursor:pointer;box-shadow:0 4px 16px rgba(47,69,66,.07);transition:transform .35s ease,background .35s,opacity .5s,border-color .4s,box-shadow .35s}
+.opt:hover{transform:translateY(-3px);background:#fff;box-shadow:0 10px 24px rgba(47,69,66,.12)}
+.opt.pick{background:#fff;transform:scale(1.015)}
+.opt.dim{opacity:.35}
+.card{width:100%;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-radius:26px;padding:28px 24px;box-shadow:0 14px 40px rgba(47,69,66,.1);margin-top:12px;text-align:left}
+.eyebrow{color:var(--soft);font-size:.95rem;text-align:center;margin-top:18px}
+.card h2{font-size:clamp(1.8rem,6vw,2.3rem);margin:0;text-align:center;line-height:1.15}
+.en{text-align:center;color:var(--soft);margin:2px 0 18px}
+.card p{margin:0 0 14px}
+.card b{color:var(--ink)}
+.sc{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.sc div{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:.93rem}
+.sc .n{width:46%;flex:none;color:var(--soft)}
+.sc .tr{flex:1;height:10px;background:rgba(47,69,66,.08);border-radius:6px;overflow:hidden}
+.sc .tr i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.6s ease-out}
+@media(max-width:480px){.sc .n{width:52%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <main>
-<h1>Ce tip de explorator ești?</h1>
-<p class="sub">10 întrebări despre cum te raportezi la nou. Alege răspunsul care ți se potrivește cel mai bine.</p>
-<div id="quiz">
-  <div class="bar"><i id="fill"></i></div>
-  <div class="count" id="count"></div>
-  <h2 id="q"></h2>
-  <div id="opts"></div>
-  <div class="row">
-    <button class="btn ghost" id="back">Înapoi</button>
-    <button class="btn" id="next" disabled>Următoarea</button>
+<section class="scr on" id="start">
+  <svg class="rg idle" id="r0" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <h1>Care este tipul tău de zonă de confort?</h1>
+  <p class="lead">Zece întrebări, fără grabă și fără răspunsuri greșite. Cu fiecare răspuns, zona ta de confort prinde formă.</p>
+  <button class="btn" id="go">Începe</button>
+</section>
+
+<section class="scr" id="quiz">
+  <svg class="rg sm" id="r1" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <div class="cnt" id="cnt"></div>
+  <div id="qwrap">
+    <h2 class="q" id="q"></h2>
+    <div class="opts" id="opts"></div>
   </div>
-</div>
-<div id="result" hidden>
-  <div class="res">
+</section>
+
+<section class="scr" id="result">
+  <svg class="rg" id="r2" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <div class="eyebrow">Zona ta de confort este de tipul</div>
+  <div class="card">
     <h2 id="rt"></h2>
-    <p class="en" id="ren"></p>
+    <div class="en" id="ren"></div>
     <p id="rd"></p>
-    <p><b>Punctul forte:</b> <span id="rs"></span></p>
-    <p><b>Zona de creștere:</b> <span id="rg"></span></p>
-    <div class="scores" id="scores"></div>
+    <p><b>Punctul tău forte:</b> <span id="rs"></span></p>
+    <p><b>De explorat:</b> <span id="rg"></span></p>
+    <div class="sc" id="sc"></div>
   </div>
-  <div class="row"><button class="btn" id="again">Reia quiz-ul</button></div>
-</div>
+  <button class="btn" id="again" style="margin-top:26px">Reia de la început</button>
+</section>
 </main>
 <script>
 var R=[
-{t:"Ancora stabilă",en:"The Steady Anchor",d:"Prețuiești stabilitatea, rutina și lucrurile care și-au dovedit valoarea. Schimbarea te neliniștește, așa că preferi mediile previzibile, în care așteptările sunt clare. Ești loial obiceiurilor, locurilor preferate și cercului apropiat și preferi să stăpânești un singur lucru în profunzime, în loc să te împrăștii.",s:"fiabilitatea. Oamenii știu că pot conta pe tine.",g:"încearcă din când în când ceva nou, pentru că te-ar putea surprinde plăcut."},
-{t:"Testatorul precaut",en:"The Cautious Tester",d:"Ești deschis la nou, dar în termenii tăi. Îți place să încerci mai întâi o bucată mică, fie o lecție, un fel de mâncare sau o idee, înainte să te implici complet. Schimbarea treptată ți se potrivește și preferi planurile cu plasă de siguranță.",s:"echilibrul. Rar regreți deciziile pe care le iei.",g:"să ai încredere în tine și să faci un salt mai mare atunci când ocazia merită."},
-{t:"Vânătorul de senzații",en:"The Thrill Chaser",d:"Te încarcă tot ce e nou, spontan și palpitant. Sari primul și te gândești după, îți place să cunoști oameni noi și vezi schimbarea ca pe o șansă, nu ca pe o amenințare. Zona ta de confort aproape că nu există, pentru că îi depășești mereu limitele.",s:"curajul și entuziasmul.",g:"răbdarea și perseverența: să duci lucrurile până la capăt și să cântărești riscurile înainte de a te arunca."},
-{t:"Exploratorul selectiv",en:"The Selective Explorer",d:"Ești curios, dar explorezi cu focus. Încerci cu plăcere lucruri noi când se leagă de ceva ce iubești deja, de exemplu un fel nou de mâncare din bucătăria ta preferată sau o activitate nouă în hobby-ul tău favorit. Preferi profunzimea în loc de varietate și devii un adevărat expert în nișa ta.",s:"explorarea cu sens și bine informată.",g:"să ieși ocazional din sfera intereselor tale, pentru că pasiuni neașteptate pot începe acolo."}
+{t:"Ancora stabilă",en:"The Steady Anchor",c:"#6fa3cf",tc:"#3d6f9c",d:"Prețuiești stabilitatea, rutina și lucrurile care și-au dovedit valoarea. Schimbarea te neliniștește, așa că preferi mediile previzibile, în care așteptările sunt clare. Ești loial obiceiurilor, locurilor preferate și cercului apropiat și preferi să stăpânești un singur lucru în profunzime.",s:"fiabilitatea. Oamenii știu că pot conta pe tine.",g:"încearcă din când în când ceva nou, pentru că te-ar putea surprinde plăcut."},
+{t:"Testatorul precaut",en:"The Cautious Tester",c:"#82bd95",tc:"#478860",d:"Ești deschis la nou, dar în termenii tăi. Îți place să încerci mai întâi o bucată mică, fie o lecție, un fel de mâncare sau o idee, înainte să te implici complet. Schimbarea treptată ți se potrivește și preferi planurile cu plasă de siguranță.",s:"echilibrul. Rar regreți deciziile pe care le iei.",g:"ai încredere în tine și fă un salt mai mare atunci când ocazia merită."},
+{t:"Vânătorul de senzații",en:"The Thrill Chaser",c:"#eba487",tc:"#bd6540",d:"Te încarcă tot ce e nou, spontan și palpitant. Sari primul și te gândești după, îți place să cunoști oameni noi și vezi schimbarea ca pe o șansă, nu ca pe o amenințare. Zona ta de confort aproape că nu există, pentru că îi depășești mereu limitele.",s:"curajul și entuziasmul.",g:"răbdarea și perseverența: du lucrurile până la capăt și cântărește riscurile înainte de a te arunca."},
+{t:"Exploratorul selectiv",en:"The Selective Explorer",c:"#ac98d6",tc:"#7b63ae",d:"Ești curios, dar explorezi cu focus. Încerci cu plăcere lucruri noi când se leagă de ceva ce iubești deja, de exemplu un fel nou de mâncare din bucătăria ta preferată sau o activitate nouă în hobby-ul tău favorit. Preferi profunzimea în loc de varietate și devii un adevărat expert în nișa ta.",s:"explorarea cu sens și bine informată.",g:"ieși ocazional din sfera intereselor tale, pentru că pasiuni neașteptate pot începe acolo."}
 ];
-/* fiecare răspuns A,B,C,D → index rezultat: 0 Ancora, 1 Testatorul, 2 Vânătorul, 3 Exploratorul */
+/* răspuns A,B,C,D → 0 Ancora, 1 Testatorul, 2 Vânătorul, 3 Exploratorul */
 var Q=[
 ["Când te confrunți cu ceva nou, de obicei...",["Preferi să rămâi la ce știi că funcționează","Încerci o mică parte înainte de a te implica complet","Te arunci direct, noul e palpitant","Explorezi, dacă e într-un domeniu pe care îl iubești deja"],[0,1,2,3]],
 ["Vacanța ta ideală este...",["Un loc nou, dar cu un itinerariu planificat","O călătorie spontană într-un loc în care n-ai mai fost","O aventură nouă, dar doar în activități care îți plac deja","Un loc familiar în care te întorci în fiecare an"],[1,2,3,0]],
@@ -81,50 +109,87 @@ var Q=[
 ["Ai prefera să...",["Stăpânești un singur lucru în profunzime, decât să încerci multe","Te aprofundezi în câteva pasiuni alese","Cauți mereu următoarea provocare nouă","Adaugi treptat experiențe noi peste o bază solidă"],[0,3,2,1]],
 ["Un weekend liber, fără niciun plan, te face să...",["Te gândești să încerci un singur lucru mic și nou","Revii la rutina ta obișnuită și liniștitoare","Te aprofundezi într-un hobby pe care îl iubești deja","Cauți cea mai palpitantă opțiune spontană"],[1,0,3,2]]
 ];
-var i=0,ans=[];
-var $=function(id){return document.getElementById(id)};
-function show(){
-  var q=Q[i];
-  $("count").textContent="Întrebarea "+(i+1)+" din "+Q.length;
-  $("fill").style.width=(i/Q.length*100)+"%";
+var $=function(x){return document.getElementById(x)};
+var i=0,ans=[],lock=false,NS="http://www.w3.org/2000/svg";
+
+/* cercurile concentrice = zona de confort */
+function rings(id,cols,fresh,center){
+  var s=$(id);s.textContent="";
+  for(var k=0;k<10;k++){
+    var c=document.createElementNS(NS,"circle");
+    c.setAttribute("cx",100);c.setAttribute("cy",100);c.setAttribute("r",12+k*8.6);
+    if(cols[k])c.style.stroke=cols[k];
+    if(fresh&&k===cols.length-1)c.setAttribute("class","nw");
+    if(id==="r0")c.style.animationDelay=(k*0.35)+"s";
+    s.appendChild(c);
+  }
+  if(center){
+    var d=document.createElementNS(NS,"circle");
+    d.setAttribute("cx",100);d.setAttribute("cy",100);d.setAttribute("r",5);
+    d.style.fill=center;d.style.stroke="none";s.appendChild(d);
+  }
+}
+function show(id){
+  ["start","quiz","result"].forEach(function(s){$(s).classList.toggle("on",s===id)});
+  window.scrollTo(0,0);
+}
+function draw(){
+  lock=false;
+  var q=Q[i],w=$("qwrap");
+  $("cnt").textContent=(i+1)+" din "+Q.length;
   $("q").textContent=q[0];
   var o=$("opts");o.textContent="";
   q[1].forEach(function(t,k){
     var b=document.createElement("button");
-    b.type="button";b.className="opt"+(ans[i]===k?" on":"");
-    b.textContent=String.fromCharCode(65+k)+". "+t;
-    b.onclick=function(){ans[i]=k;show()};
+    b.type="button";b.className="opt";b.textContent=t;
+    b.onclick=function(){pick(k,b)};
     o.appendChild(b);
   });
-  $("back").disabled=i===0;
-  $("next").disabled=ans[i]===undefined;
-  $("next").textContent=i===Q.length-1?"Vezi rezultatul":"Următoarea";
+  w.className="inn";
+}
+function pick(k,btn){
+  if(lock)return;lock=true;
+  ans[i]=k;
+  var col=R[Q[i][2][k]].c;
+  document.querySelectorAll(".opt").forEach(function(t){t.classList.add(t===btn?"pick":"dim")});
+  btn.style.borderColor=col;
+  rings("r1",ans.map(function(a,n){return R[Q[n][2][a]].c}),true);
+  setTimeout(function(){
+    $("qwrap").className="out";
+    setTimeout(function(){
+      if(i<Q.length-1){i++;draw()}else finish();
+    },450);
+  },750);
 }
 function finish(){
   var sc=[0,0,0,0];
   ans.forEach(function(a,n){sc[Q[n][2][a]]++});
-  var max=Math.max.apply(null,sc);
-  var tied=[];sc.forEach(function(v,k){if(v===max)tied.push(k)});
-  var w=tied[0];
-  var last=Q[9][2][ans[9]];
+  var max=Math.max.apply(null,sc),tied=[];
+  sc.forEach(function(v,k){if(v===max)tied.push(k)});
+  var w=tied[0],last=Q[9][2][ans[9]];
   if(tied.indexOf(last)>-1)w=last;
   var r=R[w];
-  $("rt").textContent=r.t;$("ren").textContent=r.en;$("rd").textContent=r.d;
+  rings("r2",ans.map(function(a,n){return R[Q[n][2][a]].c}),false,r.c);
+  $("rt").textContent=r.t;$("rt").style.color=r.tc;
+  $("ren").textContent=r.en;$("rd").textContent=r.d;
   $("rs").textContent=r.s;$("rg").textContent=r.g;
-  var s=$("scores");s.textContent="";
+  var s=$("sc");s.textContent="";
   R.forEach(function(x,k){
-    var d=document.createElement("div");
-    var a=document.createElement("span");a.textContent=x.t;
-    var b=document.createElement("span");b.textContent=sc[k]+" / 10";
-    d.appendChild(a);d.appendChild(b);s.appendChild(d);
+    var row=document.createElement("div"),n=document.createElement("span"),tr=document.createElement("div"),f=document.createElement("i");
+    n.className="n";n.textContent=x.t;tr.className="tr";f.style.background=x.c;
+    tr.appendChild(f);row.appendChild(n);row.appendChild(tr);s.appendChild(row);
+    setTimeout(function(){f.style.width=(sc[k]*10)+"%"},400);
   });
-  $("quiz").hidden=true;$("result").hidden=false;
-  window.scrollTo(0,0);
+  show("result");
 }
-$("next").onclick=function(){if(i<Q.length-1){i++;show()}else finish()};
-$("back").onclick=function(){if(i>0){i--;show()}};
-$("again").onclick=function(){i=0;ans=[];$("result").hidden=true;$("quiz").hidden=false;show()};
-show();
+rings("r0",[]);
+$("go").onclick=function(){i=0;ans=[];rings("r1",[]);show("quiz");draw()};
+$("again").onclick=function(){show("start")};
+document.addEventListener("keydown",function(e){
+  if(!$("quiz").classList.contains("on"))return;
+  var k="1234".indexOf(e.key);
+  if(k>-1){var t=document.querySelectorAll(".opt")[k];if(t)t.click()}
+});
 </script>
 </body>
 </html>
